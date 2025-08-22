@@ -1,0 +1,58 @@
+name: Build and Deploy
+
+on:
+  push:
+    branches:
+      - main   # branch utama repo githubpage
+
+jobs:
+  build-deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      # 1. Checkout repo source (githubpage)
+      - name: Checkout source repo
+        uses: actions/checkout@v3
+
+      # 2. Setup Node.js
+      - name: Setup Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: 18
+
+      # 3. Install dependencies
+      - name: Install dependencies
+        run: npm install
+
+      # 4. Build project
+      - name: Build project
+        run: npm run build
+
+      # 5. Checkout target repo (na-ive.github.io)
+      - name: Checkout target repo
+        uses: actions/checkout@v3
+        with:
+          repository: na-ive/na-ive.github.io
+          token: ${{ secrets.GH_TOKEN }}
+          path: target-repo
+
+      # 6. Hapus semua file lama di target repo
+      - name: Clear target repo
+        run: |
+          cd target-repo
+          git rm -rf . || true
+
+      # 7. Copy hasil build baru
+      - name: Copy new build
+        run: |
+          rsync -av --delete dist/ target-repo/
+
+      # 8. Commit & push
+      - name: Commit and Push
+        run: |
+          cd target-repo
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .
+          git commit -m "Deploy from githubpage 🚀" || echo "No changes to commit"
+          git push origin main
