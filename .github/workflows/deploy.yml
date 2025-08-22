@@ -52,8 +52,9 @@ jobs:
       - name: Commit and Push
         run: |
           cd target-repo
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config user.name "na-ive"
+          git config user.email "youremail@example.com"  # ganti sama email GitHub lo
           git add .
           git commit -m "Deploy from githubpage 🚀" || echo "No changes to commit"
-          git push https://x-access-token:${{ secrets.GH_TOKEN }}@github.com/na-ive/na-ive.github.io.git main
+          git remote set-url origin https://na-ive:${{ secrets.GH_TOKEN }}@github.com/na-ive/na-ive.github.io.git
+          git push origin main
