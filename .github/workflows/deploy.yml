@@ -10,9 +10,11 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      # 1. Checkout repo source (githubpage)
+      # 1. Checkout repo source (githubpage) TANPA credential default
       - name: Checkout source repo
         uses: actions/checkout@v3
+        with:
+          persist-credentials: false
 
       # 2. Setup Node.js
       - name: Setup Node.js
@@ -28,7 +30,7 @@ jobs:
       - name: Build project
         run: npm run build
 
-      # 5. Checkout target repo (na-ive.github.io)
+      # 5. Checkout target repo (na-ive.github.io) pake PAT lo
       - name: Checkout target repo
         uses: actions/checkout@v3
         with:
@@ -37,23 +39,23 @@ jobs:
           path: target-repo
           persist-credentials: false
 
-      # 6. Hapus semua file lama di target repo
+      # 6. Clear target repo
       - name: Clear target repo
         run: |
           cd target-repo
           git rm -rf . || true
 
-      # 7. Copy hasil build baru
+      # 7. Copy build result
       - name: Copy new build
         run: |
           rsync -av --delete dist/ target-repo/
 
-      # 8. Commit & push
+      # 8. Commit & Push
       - name: Commit and Push
         run: |
           cd target-repo
           git config user.name "na-ive"
-          git config user.email "36095491+na-ive@users.noreply.github.com" 
+          git config user.email "36095491+na-ive@users.noreply.github.com"
           git add .
           git commit -m "Deploy from githubpage 🚀" || echo "No changes to commit"
           git remote set-url origin https://na-ive:${{ secrets.GH_TOKEN }}@github.com/na-ive/na-ive.github.io.git
