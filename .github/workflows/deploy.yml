@@ -3,14 +3,14 @@ name: Build and Deploy
 on:
   push:
     branches:
-      - main   # branch utama repo githubpage
+      - main
 
 jobs:
   build-deploy:
     runs-on: ubuntu-latest
 
     steps:
-      # 1. Checkout repo source (githubpage) TANPA credential default
+      # 1. Checkout repo source (githubpage)
       - name: Checkout source repo
         uses: actions/checkout@v3
         with:
@@ -30,7 +30,7 @@ jobs:
       - name: Build project
         run: npm run build
 
-      # 5. Checkout target repo (na-ive.github.io) pake PAT lo
+      # 5. Checkout target repo (na-ive.github.io)
       - name: Checkout target repo
         uses: actions/checkout@v3
         with:
@@ -59,4 +59,4 @@ jobs:
           git add .
           git commit -m "Deploy from githubpage 🚀" || echo "No changes to commit"
           git remote set-url origin https://na-ive:${{ secrets.GH_TOKEN }}@github.com/na-ive/na-ive.github.io.git
-          git push origin main
+          git push origin main --force
