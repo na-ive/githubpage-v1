@@ -48,7 +48,8 @@ jobs:
       # 7. Copy build result
       - name: Copy new build
         run: |
-          rsync -av --delete dist/ target-repo/
+          rm -rf target-repo/*
+          cp -r dist/* target-repo/
 
       # 8. Commit & Push
       - name: Commit and Push
