@@ -35,6 +35,7 @@ jobs:
           repository: na-ive/na-ive.github.io
           token: ${{ secrets.GH_TOKEN }}
           path: target-repo
+          persist-credentials: false
 
       # 6. Hapus semua file lama di target repo
       - name: Clear target repo
