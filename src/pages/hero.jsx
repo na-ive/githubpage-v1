@@ -27,7 +27,7 @@ const hero = () => {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.5, delay: 0.4 }}
-          className="text-xl md:text-2xl font-thin italic z-30 text-center"
+          className="text-xl md:text-2xl font-thin italic z-30 text-center font-inter"
         >
           Every creation is a journey
         </motion.h2>
@@ -36,7 +36,7 @@ const hero = () => {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.5, delay: 0.6 }}
-          className="font-normal text-lg md:text-xl text-center mt-2 md:w-[750px] z-30"
+          className="font-normal font-inter text-lg md:text-xl text-center mt-2 md:w-[750px] z-30"
         >
           If I could choose my fate, I would dive into the infinite ocean of
           ideas—To chase visions that defy limits, and craft worlds that never

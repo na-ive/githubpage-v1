@@ -1,5 +1,6 @@
 import aureryImage from "../assets/aurery.png";
 import portImage from "../assets/port.png";
+import todoImage from "../assets/todo.png";
 
 const projs = [
   {
@@ -18,7 +19,14 @@ const projs = [
     tags: ["JavaScript", "React", "TailwindCSS", "Motion"],
     desc: "Responsive web app showcasing interactive UI components built with React and Tailwind.",
   },
-  
+  {
+    id: "todo-next",
+    name: "Simple Todo App",
+    link: "https://github.com/na-ive/todo-nextjs",
+    image: todoImage,
+    tags: ["Next.js", "Supabase", "TailwindCSS", "daisyUI"],
+    desc: "Simple Todo App built with Next.js as the frontend and Supabase as the backend database.",
+  },
 ];
 
 export default projs;

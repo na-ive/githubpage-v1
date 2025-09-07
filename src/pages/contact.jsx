@@ -26,7 +26,7 @@ const contact = () => {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.5, delay: 0.6 }}
-          className="mt-2 pb-8 text-xl font-thin italic text-center">New ideas, crazy ideas, small or big—let's bring them to life.</motion.h4>
+          className="mt-2 pb-8 text-xl font-light italic text-center font-inter">New ideas, crazy ideas, small or big—let's bring them to life.</motion.h4>
         <div className="justify-center content-center">
             <SocialCard
               socials={socials}

@@ -19,7 +19,7 @@ export default function Navbar({ sections, scrollToSection }) {
                 <li key={id}>
                   <button
                     onClick={() => scrollToSection(id)}
-                    className={`transition-colors text-text hover:text-primary font-semibold duration-300 cursor-pointer`}
+                    className={`transition-colors text-text hover:text-primary font-semibold duration-300 cursor-pointer font-inter`}
                   >
                     {id === "hero" ? "Home" : label}
                   </button>
