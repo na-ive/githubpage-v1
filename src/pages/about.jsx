@@ -45,7 +45,7 @@ const about = () => {
                 className="h-full w-full object-cover"
               />
             </motion.div>
-            <div className="flex flex-col text-text font-inter items-start justify-center w-sm px-2 sm:w-48 sm:px-0 mt-4">
+            <div className="flex flex-col text-text font-inter items-start justify-center w-sm sm:w-48 sm:px-0 mt-4">
               <motion.h2 className="text-xl font-semibold">
                 Naufal Ammar
               </motion.h2>
@@ -95,7 +95,7 @@ const about = () => {
             </div>
           </div>
           <div className="md:col-span-6 lg:col-span-6 p-4 text-lg lg:text-xl text-text">
-            <h2 className="font-inter font-semibold">About me.</h2>
+            <h2 className="font-inter font-semibold px-2 sm:px-0">About me.</h2>
             <motion.p
               initial={{ opacity: 0, y: 100 }}
               animate={{ opacity: 1, y: 0 }}
