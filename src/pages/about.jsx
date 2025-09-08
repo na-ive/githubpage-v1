@@ -4,11 +4,11 @@ import { motion } from "motion/react";
 import NaufalPic from "../assets/naufal.jpg";
 
 function getUTC7Time() {
-  return new Date().toLocaleTimeString('en-US', {
-    timeZone: 'Asia/Jakarta',
+  return new Date().toLocaleTimeString("en-US", {
+    timeZone: "Asia/Jakarta",
     hour12: false,
-    hour: '2-digit',
-    minute: '2-digit'
+    hour: "2-digit",
+    minute: "2-digit",
   });
 }
 
@@ -34,7 +34,7 @@ const about = () => {
                 ease: "easeOut",
                 opacity: { delay: 0.4 },
               }}
-              className="flex justify-center items-center bg-transparent ring-2 ring-slate-200 h-48 sm:h-56 w-sm mx-2 sm:mx-0 sm:w-48 overflow-hidden"
+              className="flex justify-center items-center bg-transparent ring-2 ring-slate-200 h-48 sm:h-56 w-[368px] sm:w-48 overflow-hidden"
             >
               <motion.img
                 initial={{ scale: 1, rotate: 0 }}
@@ -45,7 +45,7 @@ const about = () => {
                 className="h-full w-full object-cover"
               />
             </motion.div>
-            <div className="flex flex-col text-text font-inter items-start justify-center w-sm sm:w-48 sm:px-0 mt-4">
+            <div className="flex flex-col text-text font-inter items-start justify-center w-sm sm:w-48 px-2 sm:px-0 mt-4">
               <motion.h2 className="text-xl font-semibold">
                 Naufal Ammar
               </motion.h2>
@@ -76,9 +76,12 @@ const about = () => {
                   height="16"
                   fill="currentColor"
                 >
-                  <path d="M528 320C528 434.9 434.9 528 320 528C205.1 528 112 434.9 112 320C112 205.1 205.1 112 320 112C434.9 112 528 205.1 528 320zM64 320C64 461.4 178.6 576 320 576C461.4 576 576 461.4 576 320C576 178.6 461.4 64 320 64C178.6 64 64 178.6 64 320zM296 184L296 320C296 328 300 335.5 306.7 340L402.7 404C413.7 411.4 428.6 408.4 436 397.3C443.4 386.2 440.4 371.4 429.3 364L344 307.2L344 184C344 170.7 333.3 160 320 160C306.7 160 296 170.7 296 184z"/>
+                  <path d="M528 320C528 434.9 434.9 528 320 528C205.1 528 112 434.9 112 320C112 205.1 205.1 112 320 112C434.9 112 528 205.1 528 320zM64 320C64 461.4 178.6 576 320 576C461.4 576 576 461.4 576 320C576 178.6 461.4 64 320 64C178.6 64 64 178.6 64 320zM296 184L296 320C296 328 300 335.5 306.7 340L402.7 404C413.7 411.4 428.6 408.4 436 397.3C443.4 386.2 440.4 371.4 429.3 364L344 307.2L344 184C344 170.7 333.3 160 320 160C306.7 160 296 170.7 296 184z" />
                 </svg>
-                <p>{getUTC7Time()} <span className="text-gray-400">(UTC +07:00)</span></p>
+                <p>
+                  {getUTC7Time()}{" "}
+                  <span className="text-gray-400">(UTC +07:00)</span>
+                </p>
               </motion.div>
               <motion.div className="flex items-center text-sm gap-2 mt-2">
                 <svg
@@ -88,34 +91,35 @@ const about = () => {
                   height="16"
                   fill="currentColor"
                 >
-                  <path d="M80 259.8L289.2 345.9C299 349.9 309.4 352 320 352C330.6 352 341 349.9 350.8 345.9L593.2 246.1C602.2 242.4 608 233.7 608 224C608 214.3 602.2 205.6 593.2 201.9L350.8 102.1C341 98.1 330.6 96 320 96C309.4 96 299 98.1 289.2 102.1L46.8 201.9C37.8 205.6 32 214.3 32 224L32 520C32 533.3 42.7 544 56 544C69.3 544 80 533.3 80 520L80 259.8zM128 331.5L128 448C128 501 214 544 320 544C426 544 512 501 512 448L512 331.4L369.1 390.3C353.5 396.7 336.9 400 320 400C303.1 400 286.5 396.7 270.9 390.3L128 331.4z"/>
+                  <path d="M80 259.8L289.2 345.9C299 349.9 309.4 352 320 352C330.6 352 341 349.9 350.8 345.9L593.2 246.1C602.2 242.4 608 233.7 608 224C608 214.3 602.2 205.6 593.2 201.9L350.8 102.1C341 98.1 330.6 96 320 96C309.4 96 299 98.1 289.2 102.1L46.8 201.9C37.8 205.6 32 214.3 32 224L32 520C32 533.3 42.7 544 56 544C69.3 544 80 533.3 80 520L80 259.8zM128 331.5L128 448C128 501 214 544 320 544C426 544 512 501 512 448L512 331.4L369.1 390.3C353.5 396.7 336.9 400 320 400C303.1 400 286.5 396.7 270.9 390.3L128 331.4z" />
                 </svg>
                 EdTech Graduate
               </motion.div>
             </div>
           </div>
-          <div className="md:col-span-6 lg:col-span-6 p-4 text-lg lg:text-xl text-text">
-            <h2 className="font-inter font-semibold px-2 sm:px-0">About me.</h2>
+          <div className="md:col-span-6 lg:col-span-6 p-4 text-lg lg:text-xl text-text sm:border-2 sm:border-slate-200 font-inter sm:rounded-lg">
+            <p className="font-inter text-xs mb-4 hidden sm:block">Naufal_Ammar<span className="text-gray-400">/</span>README<span className="text-gray-400">.md</span></p>
+            <h2 className="font-semibold px-2 sm:px-0">About me.</h2>
+            <hr className="mt-1 mb-4 text-gray-400 hidden sm:block" />
             <motion.p
               initial={{ opacity: 0, y: 100 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.5, delay: 0.4 }}
-              className="mb-4 text-justify font-inter px-2 sm:px-0"
+              className="mb-4 text-justify font-inter px-2 sm:px-0 text-base"
             >
-              I'm passionate about turning ideas into games, apps, and web
-              experiences that people can enjoy or learn from. With a mix of
-              logic, problem-solving instincts, and curiosity, I thrive on
-              crafting projects that spark joy or make a difference. When I'm
-              not coding, you'll find me exploring, gaming, or watching anime.
+              I love turning ideas into games, apps, and web experiences people
+              can enjoy or learn from. With a mix of logic, creativity, and
+              curiosity, I enjoy crafting projects that spark joy or make a
+              difference. When I'm not coding, you'll find me exploring new places, gaming, or watching anime.
             </motion.p>
-            <div className="flex flex-col md:grid md:grid-cols-6 gap-2 mt-2 mb-36 sm:mb-0 w-full">
+            <div className="flex flex-col md:grid md:grid-cols-6 gap-4 sm:gap-2 mt-2 mb-36 sm:mb-0 w-full">
               <motion.div
                 initial={{ opacity: 0, y: 100 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0 }}
                 transition={{ duration: 0.5, delay: 0.6 }}
-                className="p-8 border-2 border-slate-200 col-span-3 rounded-lg"
+                className="p-8 border-2 border-slate-200 col-span-3 rounded-lg mx-2 sm:mx-0"
               >
                 <motion.div
                   initial={{ opacity: 0, y: 100 }}
@@ -155,8 +159,16 @@ const about = () => {
                       Languages
                     </h4>
                     <div className="flex flex-wrap gap-2">
-                      <img src="https://img.shields.io/badge/javascript-%23323330.svg?style=for-the-badge&logo=javascript&logoColor=%23F7DF1E" alt="JavaScript" className="h-6" />
-                      <img src="https://img.shields.io/badge/python-3670A0?style=for-the-badge&logo=python&logoColor=ffdd54" alt="Python" className="h-6" />
+                      <img
+                        src="https://img.shields.io/badge/javascript-%23323330.svg?style=for-the-badge&logo=javascript&logoColor=%23F7DF1E"
+                        alt="JavaScript"
+                        className="h-6"
+                      />
+                      <img
+                        src="https://img.shields.io/badge/python-3670A0?style=for-the-badge&logo=python&logoColor=ffdd54"
+                        alt="Python"
+                        className="h-6"
+                      />
                     </div>
                   </div>
                   <div>
@@ -164,9 +176,21 @@ const about = () => {
                       Frameworks &amp; Tools
                     </h4>
                     <div className="flex flex-wrap gap-2">
-                      <img src="https://img.shields.io/badge/react-%2320232a.svg?style=for-the-badge&logo=react&logoColor=%2361DAFB" alt="React" className="h-6" />
-                      <img src="https://img.shields.io/badge/Next-black?style=for-the-badge&logo=next.js&logoColor=white" alt="Next.js" className="h-6" />
-                      <img src="https://img.shields.io/badge/tailwindcss-%2338B2AC.svg?style=for-the-badge&logo=tailwind-css&logoColor=white" alt="TailwindCSS" className="h-6" />
+                      <img
+                        src="https://img.shields.io/badge/react-%2320232a.svg?style=for-the-badge&logo=react&logoColor=%2361DAFB"
+                        alt="React"
+                        className="h-6"
+                      />
+                      <img
+                        src="https://img.shields.io/badge/Next-black?style=for-the-badge&logo=next.js&logoColor=white"
+                        alt="Next.js"
+                        className="h-6"
+                      />
+                      <img
+                        src="https://img.shields.io/badge/tailwindcss-%2338B2AC.svg?style=for-the-badge&logo=tailwind-css&logoColor=white"
+                        alt="TailwindCSS"
+                        className="h-6"
+                      />
                     </div>
                   </div>
                   <div>
@@ -174,9 +198,21 @@ const about = () => {
                       Development Tools
                     </h4>
                     <div className="flex flex-wrap gap-2">
-                      <img src="https://img.shields.io/badge/git-%23F05033.svg?style=for-the-badge&logo=git&logoColor=white" alt="GIT" className="h-6" />
-                      <img src="https://img.shields.io/badge/figma-%23F24E1E.svg?style=for-the-badge&logo=figma&logoColor=white" alt="Figma" className="h-6" />
-                      <img src="https://img.shields.io/badge/VS%20Code-0078d7.svg?style=for-the-badge&logo=codecrafters&logoColor=white" alt="VSCode" className="h-6" />
+                      <img
+                        src="https://img.shields.io/badge/git-%23F05033.svg?style=for-the-badge&logo=git&logoColor=white"
+                        alt="GIT"
+                        className="h-6"
+                      />
+                      <img
+                        src="https://img.shields.io/badge/figma-%23F24E1E.svg?style=for-the-badge&logo=figma&logoColor=white"
+                        alt="Figma"
+                        className="h-6"
+                      />
+                      <img
+                        src="https://img.shields.io/badge/VS%20Code-0078d7.svg?style=for-the-badge&logo=codecrafters&logoColor=white"
+                        alt="VSCode"
+                        className="h-6"
+                      />
                     </div>
                   </div>
                   <div>
@@ -184,9 +220,21 @@ const about = () => {
                       Focus Areas
                     </h4>
                     <div className="flex flex-wrap gap-2">
-                      <img src="https://img.shields.io/badge/game%20dev-7bf1a8?style=for-the-badge" alt="GameDev" className="h-6" />
-                      <img src="https://img.shields.io/badge/web%20dev-372aac?style=for-the-badge" alt="WebDev" className="h-6" />
-                      <img src="https://img.shields.io/badge/ai%20/%20ml-a3004c?style=for-the-badge" alt="AI/ML" className="h-6" />
+                      <img
+                        src="https://img.shields.io/badge/game%20dev-7bf1a8?style=for-the-badge"
+                        alt="GameDev"
+                        className="h-6"
+                      />
+                      <img
+                        src="https://img.shields.io/badge/web%20dev-372aac?style=for-the-badge"
+                        alt="WebDev"
+                        className="h-6"
+                      />
+                      <img
+                        src="https://img.shields.io/badge/ai%20/%20ml-a3004c?style=for-the-badge"
+                        alt="AI/ML"
+                        className="h-6"
+                      />
                     </div>
                   </div>
                 </motion.div>
@@ -196,7 +244,7 @@ const about = () => {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0 }}
                 transition={{ duration: 0.5, delay: 1.4 }}
-                className="p-8 border-2 border-slate-200 col-span-3 rounded-lg"
+                className="p-8 border-2 border-slate-200 col-span-3 rounded-lg mx-2 sm:mx-0"
               >
                 <div>
                   <motion.div
