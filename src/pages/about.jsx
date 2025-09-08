@@ -95,6 +95,7 @@ const about = () => {
             </div>
           </div>
           <div className="md:col-span-6 lg:col-span-6 p-4 text-lg lg:text-xl text-text">
+            <h2 className="font-inter font-semibold">About me.</h2>
             <motion.p
               initial={{ opacity: 0, y: 100 }}
               animate={{ opacity: 1, y: 0 }}
